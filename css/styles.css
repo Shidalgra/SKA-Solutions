@@ -245,7 +245,32 @@ main {
   margin-top: auto;
 }
 
+.btn-agregar {
+  margin-top: 0.5rem;
+  padding: 0.65rem;
+  background-color: #1e272e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
 
+.btn-agregar:active {
+  transform: scale(0.98);
+  background-color: #0fbcf9;
+  color: #1e272e;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-agregar:hover {
+    background-color: #0fbcf9;
+    color: #1e272e;
+  }
+}
 
 .btn-agregar:hover {
   background-color: #0fbcf9;
