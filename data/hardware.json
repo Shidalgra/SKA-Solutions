@@ -1,11 +1,5 @@
 [
   {
-    "id": 101,
-    "nombre": "Teclado Mecánico RGB",
-    "precio": 35000,
-    "imagen": "https://extremetechcr.com/wp-content/uploads/2026/03/EVGA-copia-47.jpg"
-  },
-  {
     "id": 102,
     "nombre": "Monitor 24\" Full HD",
     "precio": 89000,
