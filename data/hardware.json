@@ -1,0 +1,14 @@
+[
+  {
+    "id": 101,
+    "nombre": "Teclado Mecánico RGB",
+    "precio": 35000,
+    "imagen": "https://extremetechcr.com/wp-content/uploads/2026/03/EVGA-copia-47.jpg"
+  },
+  {
+    "id": 102,
+    "nombre": "Monitor 24\" Full HD",
+    "precio": 89000,
+    "imagen": "https://tiendavicortech.com/cdn/shop/files/20984_18729_dc3e7b89-d88e-4390-9e05-dfe27a1810e4.jpg?v=1773969034&width=480"
+  }
+]
