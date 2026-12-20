@@ -186,8 +186,9 @@ function agregarAlCarrito(id) {
   }
 
   actualizarCarrito();
-  toggleCarrito(true);
+  // Se eliminó toggleCarrito(true); para que no se abra automáticamente
 }
+
 
 function cambiarCantidad(id, delta) {
   const item = carrito.find((i) => i.id === id);
