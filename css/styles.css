@@ -272,11 +272,6 @@ main {
   }
 }
 
-.btn-agregar:hover {
-  background-color: #0fbcf9;
-  color: #1e272e;
-}
-
 /* Carrito Lateral (Drawer) */
 .overlay {
   position: fixed;
