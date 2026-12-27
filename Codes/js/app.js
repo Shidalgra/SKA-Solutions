@@ -28,7 +28,7 @@ document.addEventListener('click', (e) => {
 /* =========================================
    2. CONFIGURACIÓN Y CARGA DE ARCHIVOS JSON
    ========================================= */
-const archivosCategorias = ['hardware', 'accesories', 'software'];
+const archivosCategorias = ['fotoImanes','estimulacion-temprana'];
 let productos = [];
 
 const gridProductos = document.getElementById('grid-productos');
@@ -106,12 +106,12 @@ function renderizarProductos(lista) {
       : crearPlaceholderHTML(prod.nombre);
 
     card.innerHTML = `
-      <div class="card-media">
+      <a href="producto.html?id=${prod.id}" class="card-media">
         ${mediaHTML}
-      </div>
+      </a>
       <div class="card-info">
         <span class="card-categoria">${prod.categoria}</span>
-        <h3>${prod.nombre}</h3>
+        <h3><a href="producto.html?id=${prod.id}" class="link-titulo">${prod.nombre}</a></h3>
         <p class="card-precio">${formatoMoneda(prod.precio)}</p>
         <button class="btn-agregar" data-id="${prod.id}">Agregar al carrito</button>
       </div>
@@ -186,8 +186,9 @@ function agregarAlCarrito(id) {
   }
 
   actualizarCarrito();
-  toggleCarrito(true);
+  // Se eliminó toggleCarrito(true); para que no se abra automáticamente
 }
+
 
 function cambiarCantidad(id, delta) {
   const item = carrito.find((i) => i.id === id);
