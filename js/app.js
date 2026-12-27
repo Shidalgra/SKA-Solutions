@@ -91,7 +91,7 @@ const btnVolver = document.getElementById('btn-volver');
 function crearPlaceholderHTML(nombre) {
   return `
     <div class="img-placeholder">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+      <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
       </svg>
       <span>${nombre}</span>
@@ -268,30 +268,123 @@ const btnCerrarCarrito = document.getElementById('btn-cerrar-carrito');
 const carritoItems = document.getElementById('carrito-items');
 const contadorCarrito = document.getElementById('contador-carrito');
 const carritoTotal = document.getElementById('carrito-total');
+const btnVaciar = document.getElementById('btn-vaciar');
+const btnFinalizar = document.getElementById('btn-finalizar');
 
-
-
-
-formatoMoneda(totalPrecio);
+function toggleCarrito(abrir) {
+  carritoDrawer.classList.toggle('activo', abrir);
+  overlay.classList.toggle('activo', abrir);
+  carritoDrawer.setAttribute('aria-hidden', !abrir);
 }
+
+btnAbrirCarrito.addEventListener('click', () => toggleCarrito(true));
+btnCerrarCarrito.addEventListener('click', () => toggleCarrito(false));
+overlay.addEventListener('click', () => toggleCarrito(false));
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    cerrarMenu();
+    toggleCarrito(false);
+  }
+});
+
+gridProductos.addEventListener('click', (e) => {
+  if (e.target.classList.contains('btn-agregar')) {
+    const id = Number(e.target.dataset.id);
+    agregarAlCarrito(id);
+    return;
+  }
+
+  const disparadorDetalle = e.target.closest('.ver-detalle');
+  if (disparadorDetalle) {
+    const id = Number(disparadorDetalle.dataset.id);
+    abrirDetalleProducto(id);
+  }
+});
+
+function agregarAlCarrito(id) {
+  const producto = productos.find((p) => p.id === id);
+  const existente = carrito.find((item) => item.id === id && !(item.nota));
+
+  if (existente) {
+    existente.cantidad++;
+  } else {
+    carrito.push({ ...producto, cantidad: 1, nota: '' });
+  }
+
+  actualizarCarrito();
+}
+
+function cambiarCantidad(index, delta) {
+  const item = carrito[index];
+  if (!item) return;
+
+  item.cantidad += delta;
+  if (item.cantidad <= 0) {
+    carrito.splice(index, 1);
+  }
+  actualizarCarrito();
+}
+
+function actualizarCarrito() {
+  localStorage.setItem('ska_carrito', JSON.stringify(carrito));
+  carritoItems.innerHTML = '';
+
+  let totalUnidades = 0;
+  let totalPrecio = 0;
+
+  if (carrito.length === 0) {
+    carritoItems.innerHTML = '<p>Tu carrito está vacío.</p>';
+  } else {
+    carrito.forEach((item, index) => {
+      totalUnidades += item.cantidad;
+      totalPrecio += item.precio * item.cantidad;
+
+      const div = document.createElement('div');
+      div.className = 'item-carrito';
+      div.innerHTML = `
+        <div>
+          <strong>${item.nombre}</strong>
+          ${item.nota ? `<p class="nota-carrito">📝 ${item.nota}</p>` : ''}
+          <p>${formatoMoneda(item.precio)} c/u</p>
+        </div>
+        <div class="item-controles">
+          <button onclick="cambiarCantidad(${index}, -1)">-</button>
+          <span>${item.cantidad}</span>
+          <button onclick="cambiarCantidad(${index}, 1)">+</button>
+        </div>
+      `;
+      carritoItems.appendChild(div);
+    });
+  }
+
+  contadorCarrito.textContent = totalUnidades;
+  carritoTotal.textContent = formatoMoneda(totalPrecio);
+}
+
 btnVaciar.addEventListener('click', () => {
-carrito = [];
-actualizarCarrito();
+  carrito = [];
+  actualizarCarrito();
 });
 
 btnFinalizar.addEventListener('click', () => {
-if (carrito.length === 0) return alert('Agrega productos antes de pedir.');
-const telefono = '50686499187';
-let mensaje = 'Hola SKA Solution, me gustaría hacer el siguiente pedido:%0A%0A';
-carrito.forEach((item) => {
-const detalleNota = item.nota ?  [Nota: ${item.nota}] : '';
-mensaje += - ${item.cantidad}x ${item.nombre}${detalleNota} (${formatoMoneda(item.precio * item.cantidad)})%0A;
+  if (carrito.length === 0) return alert('Agrega productos antes de pedir.');
+
+  const telefono = '50686499187';
+  let mensaje = 'Hola SKA Solution, me gustaría hacer el siguiente pedido:%0A%0A';
+
+  carrito.forEach((item) => {
+    const detalleNota = item.nota ? ` [Nota: ${item.nota}]` : '';
+    mensaje += `- ${item.cantidad}x ${item.nombre}${detalleNota} (${formatoMoneda(item.precio * item.cantidad)})%0A`;
+  });
+
+  mensaje += `%0A*Total:* ${carritoTotal.textContent}`;
+  window.open(`https://wa.me{telefono}?text=${mensaje}`, '_blank');
 });
-mensaje += %0A*Total:* ${carritoTotal.textContent};
-window.open(https://wa.me{telefono}?text=${mensaje}, '_blank');
-});
+
 /* =========================================
-5. INICIALIZACIÓN
-========================================= */
+   5. INICIALIZACIÓN
+   ========================================= */
 cargarCatalogoDesdeJSON();
 actualizarCarrito();
+
