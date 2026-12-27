@@ -803,8 +803,6 @@ btnFinalizar.addEventListener('click', () => {
 /* =========================================
    5. INICIALIZACIÓN
    ========================================= */
-
-
   
 cargarCatalogoDesdeJSON();
 actualizarCarrito();
