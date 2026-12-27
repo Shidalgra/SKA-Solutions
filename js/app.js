@@ -28,7 +28,7 @@ document.addEventListener('click', (e) => {
 /* =========================================
    2. CONFIGURACIÓN Y CARGA DE ARCHIVOS JSON
    ========================================= */
-const archivosCategorias = ['fotoImanes','estimulacion-Temprana', 'accesories', 'software'];
+const archivosCategorias = ['fotoImanes','Estimulacion-temprana', 'accesories', 'software'];
 let productos = [];
 
 const gridProductos = document.getElementById('grid-productos');
