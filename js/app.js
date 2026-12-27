@@ -380,9 +380,10 @@ btnFinalizar.addEventListener('click', () => {
 
   mensaje += `\n*Total:* ${carritoTotal.textContent}`;
 
-  const urlWhatsApp = `https://wa.me{telefono}?text=${encodeURIComponent(mensaje)}`;
+  const urlWhatsApp = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
   window.open(urlWhatsApp, '_blank');
 });
+
 
 
 /* =========================================
