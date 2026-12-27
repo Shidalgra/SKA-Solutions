@@ -469,98 +469,24 @@ footer {
   }
 }
 
+/* ------------------------------------------ */
 
-/*---------------------------------------------------*/
-
-
-/* Enlaces en tarjetas */
-.card-media {
-  display: block;
-  cursor: pointer;
+.oculto {
+  display: none !important;
 }
 
-.link-titulo {
-  text-decoration: none;
-  color: inherit;
-}
-
-.link-titulo:hover {
-  color: #0fbcf9;
-}
-
-/* Página de detalle */
 .btn-volver {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
   display: inline-block;
   margin-bottom: 1.5rem;
   color: #1e272e;
-  text-decoration: none;
   font-weight: 600;
 }
 
 .btn-volver:hover {
   color: #0fbcf9;
 }
-
-.detalle-contenedor {
-  background: white;
-  border-radius: 12px;
-  padding: 2rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5rem;
-  align-items: center;
-}
-
-.detalle-imagen img {
-  width: 100%;
-  max-height: 450px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.detalle-info {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.detalle-precio {
-  font-size: 1.6rem;
-  font-weight: bold;
-  color: #1e272e;
-}
-
-.detalle-descripcion {
-  line-height: 1.6;
-  color: #4b5563;
-}
-
-.detalle-acciones {
-  display: flex;
-  gap: 1rem;
-  margin-top: 1rem;
-}
-
-.detalle-acciones input {
-  width: 75px;
-  padding: 0.65rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 1rem;
-  text-align: center;
-}
-
-.detalle-acciones .btn-agregar {
-  margin-top: 0;
-  flex: 1;
-}
-
-@media (max-width: 768px) {
-  .detalle-contenedor {
-    grid-template-columns: 1fr;
-    padding: 1.25rem;
-    gap: 1.5rem;
-  }
-}
-
