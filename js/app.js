@@ -371,16 +371,19 @@ btnFinalizar.addEventListener('click', () => {
   if (carrito.length === 0) return alert('Agrega productos antes de pedir.');
 
   const telefono = '50686499187';
-  let mensaje = 'Hola SKA Solution, me gustaría hacer el siguiente pedido:%0A%0A';
+  let mensaje = 'Hola SKA Solution, me gustaría hacer el siguiente pedido:\n\n';
 
   carrito.forEach((item) => {
     const detalleNota = item.nota ? ` [Nota: ${item.nota}]` : '';
-    mensaje += `- ${item.cantidad}x ${item.nombre}${detalleNota} (${formatoMoneda(item.precio * item.cantidad)})%0A`;
+    mensaje += `- ${item.cantidad}x ${item.nombre}${detalleNota} (${formatoMoneda(item.precio * item.cantidad)})\n`;
   });
 
-  mensaje += `%0A*Total:* ${carritoTotal.textContent}`;
-  window.open(`https://wa.me{telefono}?text=${mensaje}`, '_blank');
+  mensaje += `\n*Total:* ${carritoTotal.textContent}`;
+
+  const urlWhatsApp = `https://wa.me{telefono}?text=${encodeURIComponent(mensaje)}`;
+  window.open(urlWhatsApp, '_blank');
 });
+
 
 /* =========================================
    5. INICIALIZACIÓN
