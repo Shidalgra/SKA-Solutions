@@ -278,6 +278,7 @@ btnVaciar.addEventListener('click', () => {
 carrito = [];
 actualizarCarrito();
 });
+
 btnFinalizar.addEventListener('click', () => {
 if (carrito.length === 0) return alert('Agrega productos antes de pedir.');
 const telefono = '50686499187';
