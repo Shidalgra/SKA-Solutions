@@ -384,8 +384,6 @@ btnFinalizar.addEventListener('click', () => {
   window.open(urlWhatsApp, '_blank');
 });
 
-
-
 /* =========================================
    5. INICIALIZACIÓN
    ========================================= */
