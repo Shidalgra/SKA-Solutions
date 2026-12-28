@@ -8,6 +8,27 @@
   </head>
   <body id="inicio">
     <header>
+      <!-- Nueva barra superior de controles -->
+      <div class="top-bar">
+        <div class="top-bar-contenido">
+          <!-- Indicador de filtros activos -->
+          <div id="estado-filtros" class="estado-filtros">
+            <span id="texto-filtros" data-i18n="sinFiltros">Mostrando todo el catálogo</span>
+            <button type="button" id="btn-limpiar-filtros" class="btn-limpiar oculto" data-i18n="limpiar">Limpiar</button>
+          </div>
+
+          <!-- Controles de Idioma y Tema -->
+          <div class="top-controles">
+            <button type="button" id="btn-idioma" class="btn-top" aria-label="Cambiar idioma">
+              🌐 <span id="label-idioma">EN</span>
+            </button>
+            <button type="button" id="btn-tema" class="btn-top" aria-label="Cambiar tema">
+              🌙
+            </button>
+          </div>
+        </div>
+      </div>
+
       <nav class="navbar">
         <a href="#inicio" class="logo">SKA Solution</a>
 
@@ -26,9 +47,9 @@
 
         <!-- Lista de enlaces -->
         <ul class="nav-links" id="nav-links">
-          <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#catalogo">Catálogo</a></li>
-          <li><a href="#about">Nosotros</a></li>
+          <li><a href="#inicio" data-i18n="navInicio">Inicio</a></li>
+          <li><a href="#catalogo" data-i18n="navCatalogo">Catálogo</a></li>
+          <li><a href="#about" data-i18n="navNosotros">Nosotros</a></li>
         </ul>
       </nav>
     </header>
