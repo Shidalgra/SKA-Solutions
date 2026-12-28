@@ -26,6 +26,102 @@ document.addEventListener('click', (e) => {
 });
 
 /* =========================================
+   1B. IDIOMA, TEMA Y TRADUCCIONES
+   ========================================= */
+const traducciones = {
+  es: {
+    sinFiltros: 'Mostrando todo el catálogo',
+    filtrosActivos: 'Filtros activos:',
+    limpiar: 'Limpiar',
+    navInicio: 'Inicio',
+    navCatalogo: 'Catálogo',
+    navNosotros: 'Nosotros',
+    tituloCatalogo: 'Nuestros Productos',
+    buscarPlaceholder: 'Buscar producto...',
+    todasCategorias: 'Todas las categorías',
+    agregarCarrito: 'Agregar al carrito',
+    volverCatalogo: '← Volver al catálogo',
+    tuCarrito: 'Tu Carrito',
+    pedirWhatsapp: 'Pedir por WhatsApp',
+    vaciarCarrito: 'Vaciar carrito',
+    carritoVacio: 'Tu carrito está vacío.',
+    sinResultados: 'No se encontraron productos con ese criterio.',
+    cargando: 'Cargando productos...',
+    errorCarga: 'No se pudieron cargar los productos. Asegúrate de abrir el proyecto con un servidor local.',
+    descDefault: 'Producto disponible en SKA Solution. Contáctanos para más detalles o personalización.',
+    notaLabel: 'Personalización o detalles del pedido (opcional):',
+    notaPlaceholder: 'Escribe aquí detalles como tamaño, diseño o mensaje...',
+    alertaVacio: 'Agrega productos antes de pedir.',
+    derechos: '© 2026 SKA Solution - Todos los derechos reservados',
+    saludoWhatsapp: 'Hola SKA Solution, me gustaría hacer el siguiente pedido:',
+    notaEtiqueta: 'Nota',
+    categorias: {
+      fotoImanes: 'Foto Imanes',
+      'estimulacion-temprana': 'Estimulación Temprana'
+    }
+  },
+  en: {
+    sinFiltros: 'Showing full catalog',
+    filtrosActivos: 'Active filters:',
+    limpiar: 'Clear',
+    navInicio: 'Home',
+    navCatalogo: 'Catalog',
+    navNosotros: 'About Us',
+    tituloCatalogo: 'Our Products',
+    buscarPlaceholder: 'Search product...',
+    todasCategorias: 'All categories',
+    agregarCarrito: 'Add to cart',
+    volverCatalogo: '← Back to catalog',
+    tuCarrito: 'Your Cart',
+    pedirWhatsapp: 'Order via WhatsApp',
+    vaciarCarrito: 'Empty cart',
+    carritoVacio: 'Your cart is empty.',
+    sinResultados: 'No products found matching your search.',
+    cargando: 'Loading products...',
+    errorCarga: 'Could not load products. Make sure to open the project with a local server.',
+    descDefault: 'Product available at SKA Solution. Contact us for more details or customization.',
+    notaLabel: 'Customization or order details (optional):',
+    notaPlaceholder: 'Write details such as size, design, or message...',
+    alertaVacio: 'Add products before ordering.',
+    derechos: '© 2026 SKA Solution - All rights reserved',
+    saludoWhatsapp: 'Hello SKA Solution, I would like to place the following order:',
+    notaEtiqueta: 'Note',
+    categorias: {
+      fotoImanes: 'Photo Magnets',
+      'estimulacion-temprana': 'Early Stimulation'
+    }
+  }
+};
+
+let idiomaActual = localStorage.getItem('ska_idioma') || 'es';
+let productoDetalleActualId = null;
+
+const btnIdioma = document.getElementById('btn-idioma');
+const labelIdioma = document.getElementById('label-idioma');
+const btnTema = document.getElementById('btn-tema');
+
+function obtenerTextoProducto(prod, campo) {
+  if (idiomaActual === 'en' && prod[`${campo}_en`]) {
+    return prod[`${campo}_en`];
+  }
+  return prod[campo] || '';
+}
+
+function traducirCategoria(cat) {
+  return traducciones[idiomaActual].categorias[cat] || (cat.charAt(0).toUpperCase() + cat.slice(1));
+}
+
+function aplicarTema(oscuro) {
+  document.body.classList.toggle('tema-oscuro', oscuro);
+  btnTema.textContent = oscuro ? '☀️' : '🌙';
+  localStorage.setItem('ska_tema', oscuro ? 'oscuro' : 'claro');
+}
+
+btnTema.addEventListener('click', () => {
+  aplicarTema(!document.body.classList.contains('tema-oscuro'));
+});
+
+/* =========================================
    2. CONFIGURACIÓN Y CARGA DE ARCHIVOS JSON
    ========================================= */
 const archivosCategorias = ['fotoImanes', 'estimulacion-temprana'];
@@ -38,7 +134,7 @@ const filtroCategoria = document.getElementById('filtro-categoria');
 const formatoMoneda = (valor) => `₡${valor.toLocaleString('es-CR')}`;
 
 async function cargarCatalogoDesdeJSON() {
-  gridProductos.innerHTML = '<p>Cargando productos...</p>';
+  gridProductos.innerHTML = `<p>${traducciones[idiomaActual].cargando}</p>`;
 
   try {
     const promesas = archivosCategorias.map(async (categoria) => {
@@ -58,6 +154,7 @@ async function cargarCatalogoDesdeJSON() {
 
     llenarSelectCategorias();
     renderizarProductos(productos);
+    actualizarIndicadorFiltros();
 
     if (window.location.hash.startsWith('#producto-')) {
       const idInicial = Number(window.location.hash.replace('#producto-', ''));
@@ -65,9 +162,7 @@ async function cargarCatalogoDesdeJSON() {
     }
   } catch (error) {
     console.error('Error al cargar el catálogo:', error);
-    gridProductos.innerHTML = `
-      <p>No se pudieron cargar los productos. Asegúrate de abrir el proyecto con un servidor local (como Live Server).</p>
-    `;
+    gridProductos.innerHTML = `<p>${traducciones[idiomaActual].errorCarga}</p>`;
   }
 }
 
@@ -75,7 +170,7 @@ function llenarSelectCategorias() {
   archivosCategorias.forEach((cat) => {
     const opcion = document.createElement('option');
     opcion.value = cat;
-    opcion.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
+    opcion.textContent = traducirCategoria(cat);
     filtroCategoria.appendChild(opcion);
   });
 }
@@ -87,6 +182,10 @@ const catalogoHeader = document.querySelector('.catalogo-header');
 const vistaDetalle = document.getElementById('vista-detalle');
 const contenedorDetalle = document.getElementById('detalle-producto');
 const btnVolver = document.getElementById('btn-volver');
+
+const estadoFiltros = document.getElementById('estado-filtros');
+const textoFiltros = document.getElementById('texto-filtros');
+const btnLimpiarFiltros = document.getElementById('btn-limpiar-filtros');
 
 function crearPlaceholderHTML(nombre) {
   return `
@@ -101,29 +200,31 @@ function crearPlaceholderHTML(nombre) {
 
 function renderizarProductos(lista) {
   gridProductos.innerHTML = '';
+  const t = traducciones[idiomaActual];
 
   if (lista.length === 0) {
-    gridProductos.innerHTML = '<p>No se encontraron productos con ese criterio.</p>';
+    gridProductos.innerHTML = `<p>${t.sinResultados}</p>`;
     return;
   }
 
   lista.forEach((prod) => {
     const card = document.createElement('article');
     card.className = 'card-producto';
+    const nombreVisible = obtenerTextoProducto(prod, 'nombre');
 
     const mediaHTML = prod.imagen
-      ? `<img src="${prod.imagen}" alt="${prod.nombre}" loading="lazy" onerror="this.parentElement.innerHTML = crearPlaceholderHTML('${prod.nombre.replace(/'/g, "\\'")}')" />`
-      : crearPlaceholderHTML(prod.nombre);
+      ? `<img src="${prod.imagen}" alt="${nombreVisible}" loading="lazy" onerror="this.parentElement.innerHTML = crearPlaceholderHTML('${nombreVisible.replace(/'/g, "\\'")}')" />`
+      : crearPlaceholderHTML(nombreVisible);
 
     card.innerHTML = `
       <div class="card-media ver-detalle" data-id="${prod.id}">
         ${mediaHTML}
       </div>
       <div class="card-info">
-        <span class="card-categoria">${prod.categoria}</span>
-        <h3 class="link-titulo ver-detalle" data-id="${prod.id}">${prod.nombre}</h3>
+        <span class="card-categoria">${traducirCategoria(prod.categoria)}</span>
+        <h3 class="link-titulo ver-detalle" data-id="${prod.id}">${nombreVisible}</h3>
         <p class="card-precio">${formatoMoneda(prod.precio)}</p>
-        <button class="btn-agregar" data-id="${prod.id}">Agregar al carrito</button>
+        <button class="btn-agregar" data-id="${prod.id}">${t.agregarCarrito}</button>
       </div>
     `;
     gridProductos.appendChild(card);
@@ -134,6 +235,12 @@ function abrirDetalleProducto(id, guardarHistorial = true) {
   const producto = productos.find((p) => p.id === id);
   if (!producto) return;
 
+  productoDetalleActualId = id;
+  const t = traducciones[idiomaActual];
+  const nombreVisible = obtenerTextoProducto(producto, 'nombre');
+  const descripcionVisible = obtenerTextoProducto(producto, 'descripcion') || t.descDefault;
+  const placeholderNotaVisible = obtenerTextoProducto(producto, 'placeholderNota') || t.notaPlaceholder;
+
   if (guardarHistorial) {
     history.pushState({ vista: 'detalle', id }, '', `#producto-${id}`);
   }
@@ -143,8 +250,8 @@ function abrirDetalleProducto(id, guardarHistorial = true) {
     : (producto.imagen ? [producto.imagen] : []);
 
   const imagenPrincipalHTML = listaFotos.length > 0
-    ? `<img id="imagen-principal" src="${listaFotos[0]}" alt="${producto.nombre}" onerror="this.parentElement.innerHTML = crearPlaceholderHTML('${producto.nombre.replace(/'/g, "\\'")}')" />`
-    : crearPlaceholderHTML(producto.nombre);
+    ? `<img id="imagen-principal" src="${listaFotos[0]}" alt="${nombreVisible}" onerror="this.parentElement.innerHTML = crearPlaceholderHTML('${nombreVisible.replace(/'/g, "\\'")}')" />`
+    : crearPlaceholderHTML(nombreVisible);
 
   const miniaturasHTML = listaFotos.length > 1
     ? `<div class="galeria-miniaturas">
@@ -156,8 +263,8 @@ function abrirDetalleProducto(id, guardarHistorial = true) {
 
   const campoNotaHTML = producto.personalizable
     ? `<div class="campo-personalizacion">
-        <label for="nota-producto">Personalización o detalles del pedido (opcional):</label>
-        <textarea id="nota-producto" rows="2" placeholder="${producto.placeholderNota || 'Escribe aquí detalles como tamaño, diseño o mensaje...'}"></textarea>
+        <label for="nota-producto">${t.notaLabel}</label>
+        <textarea id="nota-producto" rows="2" placeholder="${placeholderNotaVisible}"></textarea>
       </div>`
     : '';
 
@@ -170,18 +277,16 @@ function abrirDetalleProducto(id, guardarHistorial = true) {
     </div>
 
     <div class="detalle-info">
-      <span class="card-categoria">${producto.categoria}</span>
-      <h1>${producto.nombre}</h1>
+      <span class="card-categoria">${traducirCategoria(producto.categoria)}</span>
+      <h1>${nombreVisible}</h1>
       <p class="detalle-precio">${formatoMoneda(producto.precio)}</p>
-      <p class="detalle-descripcion">
-        ${producto.descripcion || 'Producto disponible en SKA Solution. Contáctanos para más detalles o personalización.'}
-      </p>
+      <p class="detalle-descripcion">${descripcionVisible}</p>
 
       ${campoNotaHTML}
 
       <div class="detalle-acciones">
         <input type="number" id="cantidad-detalle" value="1" min="1" max="50" />
-        <button class="btn-agregar" id="btn-agregar-detalle">Agregar al carrito</button>
+        <button class="btn-agregar" id="btn-agregar-detalle">${t.agregarCarrito}</button>
       </div>
     </div>
   `;
@@ -219,6 +324,7 @@ function abrirDetalleProducto(id, guardarHistorial = true) {
 }
 
 function cerrarDetalleProducto(desdeHistorial = false) {
+  productoDetalleActualId = null;
   vistaDetalle.classList.add('oculto');
   catalogoHeader.classList.remove('oculto');
   gridProductos.classList.remove('oculto');
@@ -240,12 +346,41 @@ btnVolver.addEventListener('click', () => cerrarDetalleProducto(false));
 document.querySelector('.logo').addEventListener('click', () => cerrarDetalleProducto(false));
 enlaces.forEach((enlace) => enlace.addEventListener('click', () => cerrarDetalleProducto(false)));
 
+function actualizarIndicadorFiltros() {
+  const texto = buscador.value.trim();
+  const categoria = filtroCategoria.value;
+  const t = traducciones[idiomaActual];
+  const activos = [];
+
+  if (categoria !== 'todos') activos.push(traducirCategoria(categoria));
+  if (texto !== '') activos.push(`"${texto}"`);
+
+  if (activos.length > 0) {
+    estadoFiltros.classList.add('activo');
+    textoFiltros.textContent = `${t.filtrosActivos} ${activos.join(' + ')}`;
+    btnLimpiarFiltros.classList.remove('oculto');
+  } else {
+    estadoFiltros.classList.remove('activo');
+    textoFiltros.textContent = t.sinFiltros;
+    btnLimpiarFiltros.classList.add('oculto');
+  }
+}
+
+btnLimpiarFiltros.addEventListener('click', () => {
+  buscador.value = '';
+  filtroCategoria.value = 'todos';
+  filtrarCatalogo();
+});
+
 function filtrarCatalogo() {
   const texto = buscador.value.toLowerCase().trim();
   const categoria = filtroCategoria.value;
 
+  actualizarIndicadorFiltros();
+
   const filtrados = productos.filter((p) => {
-    const coincideTexto = p.nombre.toLowerCase().includes(texto);
+    const coincideTexto = p.nombre.toLowerCase().includes(texto) ||
+      (p.nombre_en && p.nombre_en.toLowerCase().includes(texto));
     const coincideCat = categoria === 'todos' || p.categoria === categoria;
     return coincideTexto && coincideCat;
   });
@@ -334,17 +469,18 @@ function actualizarCarrito() {
   let totalPrecio = 0;
 
   if (carrito.length === 0) {
-    carritoItems.innerHTML = '<p>Tu carrito está vacío.</p>';
+    carritoItems.innerHTML = `<p>${traducciones[idiomaActual].carritoVacio}</p>`;
   } else {
     carrito.forEach((item, index) => {
       totalUnidades += item.cantidad;
       totalPrecio += item.precio * item.cantidad;
+      const nombreVisible = obtenerTextoProducto(item, 'nombre');
 
       const div = document.createElement('div');
       div.className = 'item-carrito';
       div.innerHTML = `
         <div>
-          <strong>${item.nombre}</strong>
+          <strong>${nombreVisible}</strong>
           ${item.nota ? `<p class="nota-carrito">📝 ${item.nota}</p>` : ''}
           <p>${formatoMoneda(item.precio)} c/u</p>
         </div>
@@ -368,25 +504,65 @@ btnVaciar.addEventListener('click', () => {
 });
 
 btnFinalizar.addEventListener('click', () => {
-  if (carrito.length === 0) return alert('Agrega productos antes de pedir.');
+  const t = traducciones[idiomaActual];
+  if (carrito.length === 0) return alert(t.alertaVacio);
 
   const telefono = '50686499187';
-  let mensaje = 'Hola SKA Solution, me gustaría hacer el siguiente pedido:\n\n';
+  let mensaje = `${t.saludoWhatsapp}\n\n`;
 
   carrito.forEach((item) => {
-    const detalleNota = item.nota ? ` [Nota: ${item.nota}]` : '';
-    mensaje += `- ${item.cantidad}x ${item.nombre}${detalleNota} (${formatoMoneda(item.precio * item.cantidad)})\n`;
+    const nombreVisible = obtenerTextoProducto(item, 'nombre');
+    const detalleNota = item.nota ? ` [${t.notaEtiqueta}: ${item.nota}]` : '';
+    mensaje += `- ${item.cantidad}x ${nombreVisible}${detalleNota} (${formatoMoneda(item.precio * item.cantidad)})\n`;
   });
 
   mensaje += `\n*Total:* ${carritoTotal.textContent}`;
 
-  const urlWhatsApp = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+  const urlWhatsApp = 'https://wa.me/' + telefono + '?text=' + encodeURIComponent(mensaje);
   window.open(urlWhatsApp, '_blank');
 });
 
 /* =========================================
-   5. INICIALIZACIÓN
+   5. APLICAR IDIOMA E INICIALIZACIÓN
    ========================================= */
+function aplicarIdioma(lang) {
+  idiomaActual = lang;
+  localStorage.setItem('ska_idioma', lang);
+  document.documentElement.lang = lang;
+  labelIdioma.textContent = lang === 'es' ? 'EN' : 'ES';
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const clave = el.dataset.i18n;
+    if (traducciones[lang][clave]) el.textContent = traducciones[lang][clave];
+  });
+
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    const clave = el.dataset.i18nPlaceholder;
+    if (traducciones[lang][clave]) el.placeholder = traducciones[lang][clave];
+  });
+
+  Array.from(filtroCategoria.options).forEach((opt) => {
+    if (opt.value !== 'todos') {
+      opt.textContent = traducirCategoria(opt.value);
+    }
+  });
+
+  actualizarIndicadorFiltros();
+  if (productos.length > 0) filtrarCatalogo();
+
+  if (!vistaDetalle.classList.contains('oculto') && productoDetalleActualId) {
+    abrirDetalleProducto(productoDetalleActualId, false);
+  }
+
+  actualizarCarrito();
+}
+
+btnIdioma.addEventListener('click', () => {
+  aplicarIdioma(idiomaActual === 'es' ? 'en' : 'es');
+});
+
+aplicarTema(localStorage.getItem('ska_tema') === 'oscuro');
+aplicarIdioma(idiomaActual);
 cargarCatalogoDesdeJSON();
-actualizarCarrito();
+
 
