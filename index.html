@@ -8,7 +8,7 @@
   </head>
   <body id="inicio">
     <header>
-      <!-- Nueva barra superior de controles -->
+      <!-- Barra superior de controles -->
       <div class="top-bar">
         <div class="top-bar-contenido">
           <!-- Indicador de filtros activos -->
@@ -58,11 +58,11 @@
       <div class="container">
         <!-- Encabezado y filtros -->
         <section id="catalogo" class="catalogo-header">
-          <h1>Nuestros Productos</h1>
+          <h1 data-i18n="tituloCatalogo">Nuestros Productos</h1>
           <div class="filtros">
-            <input type="text" id="buscador" placeholder="Buscar producto..." />
+            <input type="text" id="buscador" placeholder="Buscar producto..." data-i18n-placeholder="buscarPlaceholder" />
             <select id="filtro-categoria">
-              <option value="todos">Todas las categorías</option>
+              <option value="todos" data-i18n="todasCategorias">Todas las categorías</option>
             </select>
           </div>
         </section>
@@ -72,7 +72,7 @@
 
         <!-- Vista de detalle del producto (oculta por defecto) -->
         <section id="vista-detalle" class="vista-detalle oculto">
-          <button type="button" id="btn-volver" class="btn-volver">&larr; Volver al catálogo</button>
+          <button type="button" id="btn-volver" class="btn-volver" data-i18n="volverCatalogo">&larr; Volver al catálogo</button>
           <div id="detalle-producto" class="detalle-contenedor"></div>
         </section>
       </div>
@@ -84,7 +84,7 @@
     <!-- Panel lateral del carrito -->
     <aside class="carrito-drawer" id="carrito-drawer" aria-hidden="true">
       <div class="carrito-header">
-        <h2>Tu Carrito</h2>
+        <h2 data-i18n="tuCarrito">Tu Carrito</h2>
         <button class="btn-cerrar" id="btn-cerrar-carrito" aria-label="Cerrar carrito">&times;</button>
       </div>
 
@@ -97,13 +97,13 @@
           <span>Total:</span>
           <strong id="carrito-total">₡0</strong>
         </div>
-        <button class="btn-primario" id="btn-finalizar">Pedir por WhatsApp</button>
-        <button class="btn-secundario" id="btn-vaciar">Vaciar carrito</button>
+        <button class="btn-primario" id="btn-finalizar" data-i18n="pedirWhatsapp">Pedir por WhatsApp</button>
+        <button class="btn-secundario" id="btn-vaciar" data-i18n="vaciarCarrito">Vaciar carrito</button>
       </div>
     </aside>
 
     <footer id="about">
-      <p>&copy; 2026 SKA Solution - Todos los derechos reservados</p>
+      <p data-i18n="derechos">&copy; 2026 SKA Solution - Todos los derechos reservados</p>
     </footer>
 
     <script src="js/app.js" defer></script>
