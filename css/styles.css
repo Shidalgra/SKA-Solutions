@@ -45,6 +45,13 @@ body {
   display: none !important;
 }
 
+.detalle-descripcion {
+  line-height: 1.6;
+  color: var(--text-muted);
+  white-space: pre-line;
+}
+
+
 /* Barra superior (Idioma, Tema y Estado de Filtros) */
 .top-bar {
   background-color: var(--top-bar-bg);
