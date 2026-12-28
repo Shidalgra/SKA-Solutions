@@ -1,9 +1,14 @@
 [
   {
     "id": 201,
-    "nombre": "Torre montessori",
+    "nombre": "Torre Montessori",
+    "nombre_en": "Montessori Learning Tower",
     "precio": 30000,
-    "descripcion": ".",
+    "descripcion": "✨ A su altura para aprender haciendo. 💚✨\n\nNuestra Torre de Aprendizaje Multifuncional acompaña a los pequeños en las actividades del día a día de forma segura y divertida.\n\n🤎 Torre de aprendizaje Montessori.\n🤎 Diseño seguro y estable.\n🤎 100% hecha en Costa Rica.\n\nPerfecta para fomentar la independencia, la participación en la cocina, la creatividad y el aprendizaje a través del juego. 🌱\n\n🚚 ¡Disponibles para entrega inmediata! No incluye envío.",
+    "descripcion_en": "✨ At their height to learn by doing. 💚✨\n\nOur Multifunctional Learning Tower accompanies little ones in everyday activities safely and happily.\n\n🤎 Montessori learning tower.\n🤎 Safe and sturdy design.\n🤎 100% handcrafted in Costa Rica.\n\nPerfect for fostering independence, kitchen participation, creativity, and learning through play. 🌱\n\n🚚 Available for immediate delivery! Shipping not included.",
+    "personalizable": true,
+    "placeholderNota": "Ej: Color de acabado o detalles de entrega...",
+    "placeholderNota_en": "Ex: Wood finish color or delivery details...",
     "imagen": "https://raw.githubusercontent.com/Shidalgra/SKA-Solutions/refs/heads/main/assets/img/TorreMontessori.jpg"
   }
 ]
