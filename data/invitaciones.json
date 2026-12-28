@@ -1,0 +1,14 @@
+[
+  {
+    "id": 301,
+    "nombre": "Invitación animada personalizada",
+    "nombre_en": "Bespoke animated invitation",
+    "precio": 99500,
+    "descripcion": "Imán personalizado de alta calidad ideal para refrigeradoras o superficies metálicas. Conserva tus mejores recuerdos con acabado brillante y resistente.",
+    "descripcion_en": "High-quality custom magnet ideal for refrigerators or metal surfaces. Preserve your best memories with a glossy, durable finish.",
+    "personalizable": true,
+    "placeholderNota": "Ej: Cantidad de fotos o indicaciones especiales...",
+    "placeholderNota_en": "Ex: Number of photos or special instructions...",
+    "imagen": "https://raw.githubusercontent.com/Shidalgra/SKA-Solutions/refs/heads/main/assets/img/IMG-20261226-WA0006.jpg"
+  }
+]
