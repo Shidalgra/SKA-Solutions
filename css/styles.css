@@ -802,3 +802,95 @@ footer {
 
 /* ------------------------------------------ */
 /* ------------------------------------------ */
+/* ---------------------Footer-------------------- */
+
+.pie {
+  background: #1f262e;
+  color: #d5dae0;
+  padding: 48px 24px 0;
+  margin-top: 64px;
+  text-align: left;
+}
+
+.pie-contenido {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 32px;
+}
+
+.pie h2,
+.pie h3 {
+  color: #fff;
+  margin: 0 0 12px;
+}
+
+.pie h2 {
+  font-size: 1.5rem;
+}
+
+.pie h3 {
+  font-size: 1rem;
+}
+
+.pie p {
+  line-height: 1.6;
+  margin: 0;
+  max-width: 40ch;
+}
+
+.pie ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pie li {
+  margin-bottom: 10px;
+}
+
+.pie a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pie a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.pie a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.pie .pie-whatsapp {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: #25d366;
+  color: #10231a;
+  font-weight: 700;
+}
+
+.pie .pie-whatsapp:hover {
+  color: #10231a;
+}
+
+.pie .pie-derechos {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 0;
+  border-top: 1px solid #38424d;
+  font-size: .85rem;
+}
+
+@media (max-width: 700px) {
+  .pie-contenido {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
