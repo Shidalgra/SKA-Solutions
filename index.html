@@ -1,119 +1,124 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="google-site-verification" content="to2BZwRFDIEtkFRkl_5m50KH7F8nSIpHTSEI3jajle8" />
-    <title>SKA Solution | TIPO DE PRODUCTOS</title>
-    <link rel="stylesheet" href="css/styles.css" />
-    <meta name="description" content="Compre TIPO DE PRODUCTOS en SKA Solution. Vea el catálogo y pida por WhatsApp. Envíos a ZONA." />
-    <link rel="canonical" href="https://ska-solutions.netlify.app/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="SKA Solution | TIPO DE PRODUCTOS" />
-    <meta property="og:description" content="Vea el catálogo y pida por WhatsApp." />
-    <meta property="og:url" content="https://ska-solutions.netlify.app/" />
-    <meta property="og:image" content="https://ska-solutions.netlify.app/img/portada.jpg" />
-  </head>
-  <body id="inicio">
-    <header>
-      <!-- Barra superior de controles -->
-      <div class="top-bar">
-        <div class="top-bar-contenido">
-          <!-- Indicador de filtros activos -->
-          <div id="estado-filtros" class="estado-filtros">
-            <span id="texto-filtros" data-i18n="sinFiltros">Mostrando todo el catálogo</span>
-            <button type="button" id="btn-limpiar-filtros" class="btn-limpiar oculto" data-i18n="limpiar">Limpiar</button>
-          </div>
 
-          <!-- Controles de Idioma y Tema -->
-          <div class="top-controles">
-            <button type="button" id="btn-idioma" class="btn-top" aria-label="Cambiar idioma">
-              🌐 <span id="label-idioma">EN</span>
-            </button>
-            <button type="button" id="btn-tema" class="btn-top" aria-label="Cambiar tema">
-              🌙
-            </button>
-          </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="to2BZwRFDIEtkFRkl_5m50KH7F8nSIpHTSEI3jajle8" />
+  <title>Foto imanes, muebles Montessori e invitaciones | SKA Solution</title>
+  <meta name="description"
+    content="Foto imanes personalizados, muebles Montessori e invitaciones web para bodas y 15 años en Costa Rica. Pida por WhatsApp." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="canonical" href="https://ska-solutions.netlify.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SKA Solution | Foto imanes, Montessori e invitaciones" />
+  <meta property="og:description" content="Vea el catálogo y pida por WhatsApp. Costa Rica." />
+  <meta property="og:url" content="https://ska-solutions.netlify.app/" />
+  <meta property="og:image" content="https://ska-solutions.netlify.app/img/portada.jpg" />
+</head>
+
+<body id="inicio">
+  <header>
+    <!-- Barra superior de controles -->
+    <div class="top-bar">
+      <div class="top-bar-contenido">
+        <!-- Indicador de filtros activos -->
+        <div id="estado-filtros" class="estado-filtros">
+          <span id="texto-filtros" data-i18n="sinFiltros">Mostrando todo el catálogo</span>
+          <button type="button" id="btn-limpiar-filtros" class="btn-limpiar oculto" data-i18n="limpiar">Limpiar</button>
         </div>
-      </div>
 
-      <nav class="navbar">
-        <a href="#inicio" class="logo">SKA Solution</a>
-
-        <!-- Controles derechos: Carrito + Hamburguesa -->
-        <div class="nav-acciones">
-          <button class="btn-carrito" id="btn-abrir-carrito" aria-label="Ver carrito">
-            🛒 <span id="contador-carrito">0</span>
+        <!-- Controles de Idioma y Tema -->
+        <div class="top-controles">
+          <button type="button" id="btn-idioma" class="btn-top" aria-label="Cambiar idioma">
+            🌐 <span id="label-idioma">EN</span>
           </button>
-
-          <button class="hamburguesa" id="btn-menu" aria-label="Abrir menú" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
+          <button type="button" id="btn-tema" class="btn-top" aria-label="Cambiar tema">
+            🌙
           </button>
         </div>
-
-        <!-- Lista de enlaces -->
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#inicio" data-i18n="navInicio">Inicio</a></li>
-          <li><a href="#catalogo" data-i18n="navCatalogo">Catálogo</a></li>
-          <li><a href="#about" data-i18n="navNosotros">Nosotros</a></li>
-        </ul>
-      </nav>
-    </header>
-
-    <main>
-      <div class="container">
-        <!-- Encabezado y filtros -->
-        <section id="catalogo" class="catalogo-header">
-          <h1 data-i18n="tituloCatalogo">Nuestros Productos</h1>
-          <div class="filtros">
-            <input type="text" id="buscador" placeholder="Buscar producto..." data-i18n-placeholder="buscarPlaceholder" />
-            <select id="filtro-categoria">
-              <option value="todos" data-i18n="todasCategorias">Todas las categorías</option>
-            </select>
-          </div>
-        </section>
-
-        <!-- Cuadrícula donde JS renderiza los productos -->
-        <section class="grid-productos" id="grid-productos"></section>
-
-        <!-- Vista de detalle del producto (oculta por defecto) -->
-        <section id="vista-detalle" class="vista-detalle oculto">
-          <button type="button" id="btn-volver" class="btn-volver" data-i18n="volverCatalogo">&larr; Volver al catálogo</button>
-          <div id="detalle-producto" class="detalle-contenedor"></div>
-        </section>
       </div>
-    </main>
+    </div>
 
-    <!-- Fondo oscuro al abrir carrito -->
-    <div class="overlay" id="overlay"></div>
+    <nav class="navbar">
+      <a href="#inicio" class="logo">SKA Solution</a>
 
-    <!-- Panel lateral del carrito -->
-    <aside class="carrito-drawer" id="carrito-drawer" aria-hidden="true">
-      <div class="carrito-header">
-        <h2 data-i18n="tuCarrito">Tu Carrito</h2>
-        <button class="btn-cerrar" id="btn-cerrar-carrito" aria-label="Cerrar carrito">&times;</button>
+      <!-- Controles derechos: Carrito + Hamburguesa -->
+      <div class="nav-acciones">
+        <button class="btn-carrito" id="btn-abrir-carrito" aria-label="Ver carrito">
+          🛒 <span id="contador-carrito">0</span>
+        </button>
+
+        <button class="hamburguesa" id="btn-menu" aria-label="Abrir menú" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
 
-      <div class="carrito-items" id="carrito-items">
-        <!-- Aquí JS pinta los artículos agregados -->
-      </div>
+      <!-- Lista de enlaces -->
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#inicio" data-i18n="navInicio">Inicio</a></li>
+        <li><a href="#catalogo" data-i18n="navCatalogo">Catálogo</a></li>
+        <li><a href="#about" data-i18n="navNosotros">Nosotros</a></li>
+      </ul>
+    </nav>
+  </header>
 
-      <div class="carrito-footer">
-        <div class="carrito-total">
-          <span>Total:</span>
-          <strong id="carrito-total">₡0</strong>
+  <main>
+    <div class="container">
+      <!-- Encabezado y filtros -->
+      <section id="catalogo" class="catalogo-header">
+        <h1 data-i18n="tituloCatalogo">Foto imanes, muebles Montessori e invitaciones en Costa Rica</h1>
+        <div class="filtros">
+          <input type="text" id="buscador" placeholder="Buscar producto..." data-i18n-placeholder="buscarPlaceholder" />
+          <select id="filtro-categoria">
+            <option value="todos" data-i18n="todasCategorias">Todas las categorías</option>
+          </select>
         </div>
-        <button class="btn-primario" id="btn-finalizar" data-i18n="pedirWhatsapp">Pedir por WhatsApp</button>
-        <button class="btn-secundario" id="btn-vaciar" data-i18n="vaciarCarrito">Vaciar carrito</button>
+      </section>
+
+      <!-- Cuadrícula donde JS renderiza los productos -->
+      <section class="grid-productos" id="grid-productos"></section>
+
+      <!-- Vista de detalle del producto (oculta por defecto) -->
+      <section id="vista-detalle" class="vista-detalle oculto">
+        <button type="button" id="btn-volver" class="btn-volver" data-i18n="volverCatalogo">&larr; Volver al
+          catálogo</button>
+        <div id="detalle-producto" class="detalle-contenedor"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Fondo oscuro al abrir carrito -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Panel lateral del carrito -->
+  <aside class="carrito-drawer" id="carrito-drawer" aria-hidden="true">
+    <div class="carrito-header">
+      <h2 data-i18n="tuCarrito">Tu Carrito</h2>
+      <button class="btn-cerrar" id="btn-cerrar-carrito" aria-label="Cerrar carrito">&times;</button>
+    </div>
+
+    <div class="carrito-items" id="carrito-items">
+      <!-- Aquí JS pinta los artículos agregados -->
+    </div>
+
+    <div class="carrito-footer">
+      <div class="carrito-total">
+        <span>Total:</span>
+        <strong id="carrito-total">₡0</strong>
       </div>
-    </aside>
+      <button class="btn-primario" id="btn-finalizar" data-i18n="pedirWhatsapp">Pedir por WhatsApp</button>
+      <button class="btn-secundario" id="btn-vaciar" data-i18n="vaciarCarrito">Vaciar carrito</button>
+    </div>
+  </aside>
 
-    <footer id="about">
-      <p data-i18n="derechos">&copy; 2026 SKA Solution - Todos los derechos reservados</p>
-    </footer>
+  <footer id="about">
+    <p data-i18n="derechos">&copy; 2026 SKA Solution - Todos los derechos reservados</p>
+  </footer>
 
-    <script src="js/app.js" defer></script>
-  </body>
+  <script src="js/app.js" defer></script>
+</body>
+
 </html>
