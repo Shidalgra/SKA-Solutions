@@ -1,14 +1,26 @@
 [
   {
     "id": 301,
-    "nombre": "Experiencias web animadas a medida e invitaciones para eventos",
-    "nombre_en": "Bespoke Animated Web Experiences & Event Invitations",
-    "precio": 75000,
-    "descripcion": "Ve más allá de las tarjetas digitales convencionales. Diseñamos y programamos sitios web para eventos con temáticas personalizadas, que incluyen gráficos en movimiento, narrativa interactiva, audio, galerías fotográficas y gestión de invitados. Dado que cada proyecto se desarrolla desde cero conforme a tu visión, te pedimos considerar un tiempo de producción adicional para el diseño y la programación. \n\n Precios: Los paquetes personalizados comienzan en 150 USD (las experiencias animadas con temáticas totalmente a medida oscilan entre 220 y 350+ USD, dependiendo de la complejidad y las funcionalidades). \n\n Ejemplo personalizada: <a href='https://shidalgraworspace-celebracumple.netlify.app/' target='_blank'>Haga clic</a> \n\n Ejemplo normal: <a href='https://digital-wedding-invitation.netlify.app/' target='_blank'>Haga clic</a>",
-    "descripcion_en": "Go beyond standard digital cards. We design and code custom-themed event websites with motion graphics, interactive storytelling, audio, photo sliders, and guest management. Because every project is tailored from scratch to your vision, please allow extra production time for design and development.\n\n Pricing: Custom packages start at $150 USD (with full custom-themed animated experiences ranging from $220 to $350+ USD depending on complexity and features).  \n\n Personalized example: <a href='https://shidalgraworspace-celebracumple.netlify.app/' target='_blank'>Click here.</a> \n\n Normal example: <a href='https://digital-wedding-invitation.netlify.app/' target='_blank'>Click here. ",
+    "nombre": "Sitios web de bodas elegantes e interactivos",
+    "nombre_en": "Elegant Interactive Wedding Websites",
+    "precio": "15000",
+    "descripcion": "💍 ¡Tu invitación de boda desde ₡15.000!\n\n✨ Básico: desde ₡15.000\nPlantilla, datos del evento y mapas.\n\n💖 Completo: desde ₡30.000\nLo básico + galería, música, cuenta regresiva, código de vestimenta, datos para regalos y WhatsApp.\n\n👑 A medida: desde ₡60.000\nDiseño propio y confirmación con lista de invitados.\n\n👉 <a href='https://digital-wedding-invitation.netlify.app/' target='_blank'>Ver ejemplo</a>",
+    "descripcion_en": "💍 Your wedding invitation from ₡15,000!\n\n✨ Basic: from ₡15,000\nTemplate, event details and maps.\n\n💖 Complete: from ₡30,000\nBasic + gallery, music, countdown, dress code, gift details and WhatsApp.\n\n👑 Custom: from ₡60,000\nYour own design and guest list RSVP.\n\n👉 <a href='https://digital-wedding-invitation.netlify.app/' target='_blank'>See example</a>",
     "personalizable": true,
-    "placeholderNota": "Ej: Quiero una invitación personalizada de $350+ USD...",
-    "placeholderNota_en": "Ex: I would like a personalized invitation for $350+ USD...m",
+    "placeholderNota": "Ej: Quiero el paquete Completo, boda el...",
+    "placeholderNota_en": "Ex: I want the Complete package, wedding on...",
+    "imagen": "https://raw.githubusercontent.com/Shidalgra/SKA-Solutions/refs/heads/main/assets/img/invitacionesBodas.png"
+  },
+  {
+    "id": 302,
+    "nombre": "✨ Experiencias web animadas a medida e invitaciones para eventos",
+    "nombre_en": "✨ Bespoke Animated Web Experiences & Event Invitations",
+    "precio": "200000",
+    "descripcion": "🚀 Ve más allá de las tarjetas digitales convencionales. Diseñamos y programamos sitios web para eventos con temáticas personalizadas.\n\n🎬 Gráficos en movimiento\n📖 Narrativa interactiva\n🎵 Audio\n📸 Galerías fotográficas\n👥 Gestión de invitados\n\n⏳ Dado que cada proyecto se desarrolla desde cero conforme a tu visión, te pedimos considerar un tiempo de producción adicional para el diseño y la programación.\n\n💰 Precios: Los paquetes personalizados comienzan en 150 USD (las experiencias animadas con temáticas totalmente a medida oscilan entre 220 y 350+ USD, dependiendo de la complejidad y las funcionalidades).\n\n⭐ El precio mostrado corresponde a una experiencia animada premium totalmente a medida.\n\n👉 Ejemplo personalizado: <a href='https://shidalgraworspace-celebracumple.netlify.app/' target='_blank'>Haga clic</a>",
+    "descripcion_en": "🚀 Go beyond standard digital cards. We design and code custom-themed event websites.\n\n🎬 Motion graphics\n📖 Interactive storytelling\n🎵 Audio\n📸 Photo sliders\n👥 Guest management\n\n⏳ Because every project is tailored from scratch to your vision, please allow extra production time for design and development.\n\n💰 Pricing: Custom packages start at $150 USD (with full custom-themed animated experiences ranging from $220 to $350+ USD depending on complexity and features).\n\n⭐ The listed price is for a premium, fully custom animated experience.\n\n👉 Personalized example: <a href='https://shidalgraworspace-celebracumple.netlify.app/' target='_blank'>Click here</a>",
+    "personalizable": true,
+    "placeholderNota": "💌 Ej: Quiero una invitación personalizada de $350+ USD...",
+    "placeholderNota_en": "💌 Ex: I would like a personalized invitation for $350+ USD...",
     "imagen": "https://raw.githubusercontent.com/Shidalgra/SKA-Solutions/refs/heads/main/assets/img/InvitacionesPersonalizadas.png"
   }
 ]
