@@ -1,14 +1,38 @@
 [
   {
     "id": 201,
-    "nombre": "Torre Montessori",
-    "nombre_en": "Montessori Learning Tower",
-    "precio": 30000,
-    "descripcion": "✨ A su altura para aprender haciendo. 💚✨\n\nNuestra Torre de Aprendizaje Multifuncional acompaña a los pequeños en las actividades del día a día de forma segura y divertida.\n\n🤎 Torre de aprendizaje Montessori.\n🤎 Diseño seguro y estable.\n🤎 100% hecha en Costa Rica.\n\nPerfecta para fomentar la independencia, la participación en la cocina, la creatividad y el aprendizaje a través del juego. 🌱\n\n🚚 ¡Disponibles para entrega inmediata! No incluye envío.",
-    "descripcion_en": "✨ At their height to learn by doing. 💚✨\n\nOur Multifunctional Learning Tower accompanies little ones in everyday activities safely and happily.\n\n🤎 Montessori learning tower.\n🤎 Safe and sturdy design.\n🤎 100% handcrafted in Costa Rica.\n\nPerfect for fostering independence, kitchen participation, creativity, and learning through play. 🌱\n\n🚚 Available for immediate delivery! Shipping not included.",
+    "nombre": "🤎 Torre de Aprendizaje Montessori Multifuncional",
+    "nombre_en": "🤎 Multifunctional Montessori Learning Tower",
+    "precio": 32000,
+    "descripcion": "✨ A su altura para aprender haciendo de forma segura y divertida. 💚\n\nNuestra Torre de Aprendizaje acompaña a los pequeños en las actividades del día a día, fomentando su autonomía desde los primeros años.\n\n🪵 Madera resistente con acabados suaves y bordes redondeados\n🛡️ Estructura firme, estable y segura\n🇨🇷 100% fabricada artesanalmente en Costa Rica\n\nIdeal para participar en la cocina, lavarse las manos y explorar con confianza. 🌱\n\n🚚 Envíos a todo el país por Correos de Costa Rica (costo de envío no incluido). Dependiendo de la zona en Alajuela o San José, se puede coordinar entrega personal.",
+    "descripcion_en": "✨ At their height to learn by doing safely and happily. 💚\n\nOur Learning Tower accompanies little ones in everyday activities, fostering independence from an early age.\n\n🪵 Sturdy wood with smooth finishes and rounded edges\n🛡️ Safe, stable, and tip-resistant structure\n🇨🇷 100% handcrafted in Costa Rica\n\nPerfect for kitchen participation, handwashing, and confident exploration. 🌱\n\n🚚 Nationwide shipping via Correos de Costa Rica (shipping cost not included). Depending on the area in Alajuela or San José, personal delivery can be arranged.",
     "personalizable": true,
-    "placeholderNota": "Ej: Color de acabado o detalles de entrega...",
-    "placeholderNota_en": "Ex: Wood finish color or delivery details...",
+    "placeholderNota": "Ej: Acabado madera natural, zona de entrega...",
+    "placeholderNota_en": "Ex: Natural wood finish, delivery area...",
     "imagen": "https://raw.githubusercontent.com/Shidalgra/SKA-Solutions/refs/heads/main/assets/img/TorreMontessori.jpg"
+  },
+  {
+    "id": 202,
+    "nombre": "🌈 Triángulo de Pikler Plegable (Escalador Montessori)",
+    "nombre_en": "🌈 Foldable Pikler Triangle (Montessori Climber)",
+    "precio": 45000,
+    "descripcion": "🧗‍♂️ Desarrollá su motricidad gruesa, equilibrio y confianza en casa.\n\nEl Triángulo de Pikler permite que los niños exploren sus propios límites físicos a su propio ritmo en un entorno seguro.\n\n🪵 Fabricado en madera natural de alta resistencia\n📐 Diseño plegable para guardarlo fácilmente sin ocupar espacio\n🇨🇷 Hecho a mano en Costa Rica con acabados no tóxicos\n\n💡 Podés combinarlo con nuestra rampa reversible (resbaladero / escalada).\n\n🚚 Envíos a todo el país por Correos de Costa Rica (costo de envío no incluido). Dependiendo de la zona en Alajuela o San José, se puede coordinar entrega personal.",
+    "descripcion_en": "🧗‍♂️ Develop gross motor skills, balance, and self-confidence at home.\n\nThe Pikler Triangle allows children to explore their physical limits at their own pace in a safe environment.\n\n🪵 Crafted from high-strength natural wood\n📐 Foldable design for easy storage\n🇨🇷 Handcrafted in Costa Rica with non-toxic finishes\n\n💡 Pair it with our reversible ramp (slide / climbing board).\n\n🚚 Nationwide shipping via Correos de Costa Rica (shipping cost not included). Depending on the area in Alajuela or San José, personal delivery can be arranged.",
+    "personalizable": true,
+    "placeholderNota": "Ej: Solo triángulo o con rampa incluida, zona de entrega...",
+    "placeholderNota_en": "Ex: Triangle only or with reversible ramp, delivery area...",
+    "imagen": "https://raw.githubusercontent.com/Shidalgra/SKA-Solutions/refs/heads/main/assets/img/trianguloPikler.jpg"
+  },
+  {
+    "id": 203,
+    "nombre": "🪑 Mesa y Silla Cubo Montessori (Set Evolutivo)",
+    "nombre_en": "🪑 Montessori Cube Chair & Table Set",
+    "precio": 28000,
+    "descripcion": "🎨 Su propio espacio para dibujar, comer, leer y crear con total independencia.\n\nEste set evolutivo se adapta al crecimiento del niño: la silla cubo ofrece dos alturas de asiento con solo girarla y se guarda debajo de la mesa.\n\n🪵 Madera sólida con esquinas suavizadas para máxima seguridad\n🔄 Diseño versátil y ergonómico\n🇨🇷 Producción nacional de alta durabilidad\n\n🚚 Envíos a todo el país por Correos de Costa Rica (costo de envío no incluido). Dependiendo de la zona en Alajuela o San José, se puede coordinar entrega personal.",
+    "descripcion_en": "🎨 Their own space to draw, eat, read, and create with complete independence.\n\nThis adaptable set grows with your child: the cube chair offers two seat heights simply by flipping it and tucks neatly under the table.\n\n🪵 Solid wood with smoothed corners for maximum safety\n🔄 Versatile, ergonomic design\n🇨🇷 Durable Costa Rican craftsmanship\n\n🚚 Nationwide shipping via Correos de Costa Rica (shipping cost not included). Depending on the area in Alajuela or San José, personal delivery can be arranged.",
+    "personalizable": true,
+    "placeholderNota": "Ej: Acabado madera natural, cantidad de sillas, zona...",
+    "placeholderNota_en": "Ex: Natural wood finish, number of chairs, delivery area...",
+    "imagen": "https://raw.githubusercontent.com/Shidalgra/SKA-Solutions/refs/heads/main/assets/img/MesaCuboMontesori.jpg"
   }
 ]

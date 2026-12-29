@@ -1,14 +1,38 @@
 [
   {
     "id": 101,
-    "nombre": "Foto Imán",
-    "nombre_en": "Photo Magnet",
+    "nombre": "🧲 Foto Imán Individual Personalizado",
+    "nombre_en": "🧲 Custom Individual Photo Magnet",
     "precio": 1500,
-    "descripcion": "Imán personalizado de alta calidad ideal para refrigeradoras o superficies metálicas. Conserva tus mejores recuerdos con acabado brillante y resistente.",
-    "descripcion_en": "High-quality custom magnet ideal for refrigerators or metal surfaces. Preserve your best memories with a glossy, durable finish.",
+    "descripcion": "✨ Conservá tus mejores recuerdos siempre a la vista en tu refrigeradora o superficie metálica.\n\n🖼️ Impresión de alta definición con colores vivos\n💎 Acabado brillante laminado resistente al agua y al desgaste\n🧲 Base magnética completa de excelente agarre\n\n💡 Pedido mínimo recomendado: 3 unidades con un costo de 4200 (o aprovechá nuestros packs con descuento).\n\n🚚 Envíos a todo el país por Correos de Costa Rica (costo de envío no incluido). Dependiendo de la zona en Alajuela o San José, se puede coordinar entrega personal.",
+    "descripcion_en": "✨ Keep your favorite memories in sight on your fridge or any metal surface.\n\n🖼️ High-definition print with vibrant colors\n💎 Glossy laminated finish, water and fade resistant\n🧲 Full magnetic backing for a strong hold\n\n💡 Recommended minimum order: 3 units, cost 4200 (or check out our discounted packs).\n\n🚚 Nationwide shipping via Correos de Costa Rica (shipping cost not included). Depending on the area in Alajuela or San José, personal delivery can be arranged.",
     "personalizable": true,
-    "placeholderNota": "Ej: Cantidad de fotos o indicaciones especiales...",
-    "placeholderNota_en": "Ex: Number of photos or special instructions...",
-    "imagen": "https://raw.githubusercontent.com/Shidalgra/SKA-Solutions/refs/heads/main/assets/img/FotoImanes.jpg"
+    "placeholderNota": "Ej: Cantidad de imanes, formato cuadrado o polaroid, zona...",
+    "placeholderNota_en": "Ex: Quantity of magnets, square or polaroid style, delivery area...",
+    "imagen": "https://github.com/Shidalgra/SKA-Solutions/blob/main/assets/img/FotoImanes.jpg?raw=true"
+  },
+  {
+    "id": 102,
+    "nombre": "📸 Pack Familiar: 10 Foto Imanes Personalizados",
+    "nombre_en": "📸 Family Pack: 10 Custom Photo Magnets",
+    "precio": 13000,
+    "descripcion": "🎁 ¡Ahorrá armando tu colección de momentos favoritos!\n\nIncluye 10 foto imanes personalizados con tus fotografías preferidas (vacaciones, mascotas, familia o pareja).\n\n💰 Precio especial de paquete (₡1.300 c/u)\n✨ Acabado brillante de alta durabilidad\n\n🚚 Envíos a todo el país por Correos de Costa Rica (costo de envío incluido). Dependiendo de la zona en Alajuela o San José, se puede coordinar entrega personal.",
+    "descripcion_en": "🎁 Save while building your collection of favorite moments!\n\nIncludes 10 custom photo magnets with your chosen pictures (vacations, pets, family, or couple).\n\n💰 Special bundle price (₡1,300 each)\n✨ High-durability glossy finish\n\n🚚 Nationwide shipping via Correos de Costa Rica (shipping cost included). Depending on the area in Alajuela or San José, personal delivery can be arranged.",
+    "personalizable": true,
+    "placeholderNota": "Ej: Estilo clasico con fecha abajo, zona de entrega...",
+    "placeholderNota_en": "Ex: Classic style with date caption, delivery area...",
+    "imagen": "https://github.com/Shidalgra/SKA-Solutions/blob/main/assets/img/Paquete10Imanes.jpg?raw=true"
+  },
+  {
+    "id": 103,
+    "nombre": "🎉 Pack Recuerdos para Eventos (20 Foto Imanes)",
+    "nombre_en": "🎉 Event Favors Pack (20 Photo Magnets)",
+    "precio": 23000,
+    "descripcion": "🥳 El recuerdo perfecto que tus invitados sí van a conservar.\n\nIdeal para bodas, baby showers, bautizos, 15 años o cumpleaños. Personalizamos el diseño con la foto, nombres y fecha de tu celebración.\n\n📦 Incluye 20 foto imanes con diseño temático\n🎀 Presentación lista para entregar a tus invitados\n💰 Precio por unidad en paquete: ₡1.150\n\n⏳ Encargalos con al menos 5 días de anticipación.\n🚚 Envíos a todo el país por Correos de Costa Rica (costo de envío incluido). Dependiendo de la zona en Alajuela o San José, se puede coordinar entrega personal.",
+    "descripcion_en": "🥳 The keepsake your guests will actually keep!\n\nIdeal for weddings, baby showers, baptisms, quinceañeras, or birthdays. We customize the layout with your photo, names, and event date.\n\n📦 Includes 20 custom-designed themed photo magnets\n🎀 Ready-to-gift presentation for your guests\n💰 Bundle unit price: ₡1,150\n\n⏳ Please order at least 5 days in advance.\n🚚 Nationwide shipping via Correos de Costa Rica (shipping cost included). Depending on the area in Alajuela or San José, personal delivery can be arranged.",
+    "personalizable": true,
+    "placeholderNota": "Ej: Recuerdo para Baby Shower, texto 'Gracias por venir', zona...",
+    "placeholderNota_en": "Ex: Baby Shower favor, custom text, delivery area...",
+    "imagen": "https://githubusercontent.com"
   }
 ]
