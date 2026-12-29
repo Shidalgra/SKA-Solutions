@@ -57,7 +57,8 @@ const traducciones = {
     notaEtiqueta: 'Nota',
     categorias: {
       fotoImanes: 'Foto Imanes',
-      'estimulacion-temprana': 'Estimulación Temprana'
+      'estimulacion-temprana': 'Estimulación Temprana',
+      'invitaciones': 'Invitaciones'
     }
   },
   en: {
@@ -88,7 +89,8 @@ const traducciones = {
     notaEtiqueta: 'Note',
     categorias: {
       fotoImanes: 'Photo Magnets',
-      'estimulacion-temprana': 'Early Stimulation'
+      'estimulacion-temprana': 'Early Stimulation',
+      'invitaciones' : 'invitations'
     }
   }
 };
@@ -124,7 +126,7 @@ btnTema.addEventListener('click', () => {
 /* =========================================
    2. CONFIGURACIÓN Y CARGA DE ARCHIVOS JSON
    ========================================= */
-const archivosCategorias = ['fotoImanes', 'estimulacion-temprana'];
+const archivosCategorias = ['fotoImanes', 'estimulacion-temprana', 'invitaciones'];
 let productos = [];
 
 const gridProductos = document.getElementById('grid-productos');
