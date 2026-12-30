@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitaciones Web para Bodas y 15 Años | SKA Solution</title>
+  <meta name="description"
+    content="Invitaciones web personalizadas para bodas, 15 años, baby showers y cumpleaños. Diseños interactivos con confirmación por WhatsApp." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="canonical" href="https://ska-solutions.netlify.app/invitaciones.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Invitaciones Web Personalizadas | SKA Solution" />
+  <meta property="og:description" content="Invitaciones digitales para bodas y celebraciones, diseñadas a medida en Costa Rica." />
+  <meta property="og:url" content="https://ska-solutions.netlify.app/invitaciones.html" />
+  <meta property="og:image" content="https://ska-solutions.netlify.app/assets/img/invitacionesBodas.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Invitaciones web personalizadas en Costa Rica",
+      "description": "Invitaciones web personalizadas para bodas, 15 años, baby showers y cumpleaños.",
+      "url": "https://ska-solutions.netlify.app/invitaciones.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "SKA Solution",
+        "url": "https://ska-solutions.netlify.app/"
+      }
+    }
+  </script>
+</head>
+
+<body id="inicio" data-categoria-pagina="invitaciones">
+  <header>
+    <div class="top-bar">
+      <div class="top-bar-contenido">
+        <div id="estado-filtros" class="estado-filtros">
+          <span id="texto-filtros" data-i18n="sinFiltros">Mostrando todo el catálogo</span>
+          <button type="button" id="btn-limpiar-filtros" class="btn-limpiar oculto" data-i18n="limpiar">Limpiar</button>
+        </div>
+        <div class="top-controles">
+          <button type="button" id="btn-idioma" class="btn-top" aria-label="Cambiar idioma">🌐 <span id="label-idioma">EN</span></button>
+          <button type="button" id="btn-tema" class="btn-top" aria-label="Cambiar tema">🌙</button>
+        </div>
+      </div>
+    </div>
+    <nav class="navbar">
+      <a href="index.html#inicio" class="logo">SKA Solution</a>
+      <div class="nav-acciones">
+        <button class="btn-carrito" id="btn-abrir-carrito" aria-label="Ver carrito">🛒 <span id="contador-carrito">0</span></button>
+        <button class="hamburguesa" id="btn-menu" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#inicio" data-i18n="navInicio">Inicio</a></li>
+        <li><a href="#catalogo" data-i18n="navCatalogo">Catálogo</a></li>
+        <li><a href="#about" data-i18n="navNosotros">Nosotros</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <section id="catalogo" class="catalogo-header">
+        <h1 data-i18n="tituloInvitaciones">Invitaciones web personalizadas en Costa Rica</h1>
+        <p class="catalogo-descripcion" data-i18n="descripcionInvitaciones">
+          Celebra con invitaciones web personalizadas para bodas, 15 años, baby showers y cumpleaños. Incluyen diseño
+          a medida y opciones para compartir ubicación y recibir confirmaciones por WhatsApp.
+        </p>
+        <div class="filtros">
+          <input type="text" id="buscador" placeholder="Buscar producto..." data-i18n-placeholder="buscarPlaceholder" />
+          <select id="filtro-categoria"><option value="todos" data-i18n="todasCategorias">Todas las categorías</option></select>
+        </div>
+      </section>
+      <section class="grid-productos" id="grid-productos">
+        <article class="card-producto">
+          <div class="card-media ver-detalle" data-id="301"><img src="assets/img/invitacionesBodas.jpg" alt="Invitación web personalizada para boda" loading="lazy" /></div>
+          <div class="card-info"><span class="card-categoria">Invitaciones</span><h3 class="link-titulo ver-detalle" data-id="301">💍 Sitios web de bodas elegantes (Código a medida)</h3><p class="card-precio">₡45,000</p><button class="btn-agregar" data-id="301">Agregar al carrito</button></div>
+        </article>
+        <article class="card-producto">
+          <div class="card-media ver-detalle" data-id="302"><img src="assets/img/invitaiciones15Anos.jpg" alt="Invitaciones web para 15 años, baby showers y cumpleaños" loading="lazy" /></div>
+          <div class="card-info"><span class="card-categoria">Invitaciones</span><h3 class="link-titulo ver-detalle" data-id="302">🎉 Invitaciones web para 15 años, Baby Showers y Cumpleaños</h3><p class="card-precio">₡40,000</p><button class="btn-agregar" data-id="302">Agregar al carrito</button></div>
+        </article>
+        <article class="card-producto">
+          <div class="card-media ver-detalle" data-id="303"><img src="assets/img/InvitacionesPersonalizadas.jpg" alt="Experiencias web animadas y temáticas personalizadas" loading="lazy" /></div>
+          <div class="card-info"><span class="card-categoria">Invitaciones</span><h3 class="link-titulo ver-detalle" data-id="303">🚀 Experiencias web animadas y temáticas a medida</h3><p class="card-precio">₡125,000</p><button class="btn-agregar" data-id="303">Agregar al carrito</button></div>
+        </article>
+      </section>
+      <section id="vista-detalle" class="vista-detalle oculto">
+        <button type="button" id="btn-volver" class="btn-volver" data-i18n="volverCatalogo">&larr; Volver al catálogo</button>
+        <div id="detalle-producto" class="detalle-contenedor"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="carrito-drawer" id="carrito-drawer" aria-hidden="true">
+    <div class="carrito-header"><h2 data-i18n="tuCarrito">Tu Carrito</h2><button class="btn-cerrar" id="btn-cerrar-carrito" aria-label="Cerrar carrito">&times;</button></div>
+    <div class="carrito-items" id="carrito-items"></div>
+    <div class="carrito-footer"><div class="carrito-total"><span>Total:</span><strong id="carrito-total">₡0</strong></div><button class="btn-primario" id="btn-finalizar" data-i18n="pedirWhatsapp">Pedir por WhatsApp</button><button class="btn-secundario" id="btn-vaciar" data-i18n="vaciarCarrito">Vaciar carrito</button></div>
+  </aside>
+
+  <footer id="about" class="pie">
+    <div class="pie-contenido">
+      <div class="pie-marca"><h2>SKA Solution</h2><p>Recuerdos en foto imanes, muebles Montessori e invitaciones web, hechos para su familia en Costa Rica.</p><a class="pie-whatsapp" href="https://wa.me/50686499187" target="_blank" rel="noopener">Escríbanos al 8649-9187</a></div>
+      <nav aria-label="Productos"><h3>Qué hacemos</h3><ul><li><a href="foto-imanes.html">Foto imanes personalizados</a></li><li><a href="muebles-montessori.html">Muebles Montessori</a></li><li><a href="invitaciones.html">Invitaciones web</a></li></ul></nav>
+      <div><h3>Cómo pedir</h3><p>Agregue productos al carrito y envíe su pedido por WhatsApp.</p></div>
+    </div>
+    <div class="pie-ubicacion">
+      <div><h3>Dónde estamos</h3><p>Grecia, Alajuela, Costa Rica</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Grecia%2C+Alajuela%2C+Costa+Rica" target="_blank" rel="noopener">Ver en Google Maps</a></div>
+      <iframe title="Mapa de Grecia, Alajuela" src="https://www.google.com/maps?q=Grecia,+Alajuela,+Costa+Rica&amp;z=12&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <p class="pie-derechos" data-i18n="derechos">&copy; 2026 SKA Solution - Todos los derechos reservados</p>
+  </footer>
+  <script src="js/app.js" defer></script>
+</body>
+
+</html>

@@ -37,6 +37,12 @@ const traducciones = {
     navCatalogo: 'Catálogo',
     navNosotros: 'Nosotros',
     tituloCatalogo: 'Foto imanes, muebles Montessori e invitaciones en Costa Rica',
+    tituloFotoImanes: 'Foto imanes personalizados en Costa Rica',
+    tituloMontessori: 'Muebles Montessori en Costa Rica',
+    tituloInvitaciones: 'Invitaciones web personalizadas en Costa Rica',
+    descripcionFotoImanes: 'Convierte tus fotos en imanes personalizados para recuerdos familiares, regalos y eventos. Consulta opciones de diseño y envío por WhatsApp.',
+    descripcionMontessori: 'Explora muebles Montessori de madera para acompañar el aprendizaje y la autonomía: torre de aprendizaje, triángulo Pikler y set de mesa con silla cubo, fabricados artesanalmente en Costa Rica.',
+    descripcionInvitaciones: 'Celebra con invitaciones web personalizadas para bodas, 15 años, baby showers y cumpleaños. Incluyen diseño a medida y opciones para compartir ubicación y recibir confirmaciones por WhatsApp.',
     buscarPlaceholder: 'Buscar producto...',
     todasCategorias: 'Todas las categorías',
     agregarCarrito: 'Agregar al carrito',
@@ -69,6 +75,12 @@ const traducciones = {
     navCatalogo: 'Catalog',
     navNosotros: 'About Us',
     tituloCatalogo: 'Photo magnets, Montessori furniture and invitations in Costa Rica',
+    tituloFotoImanes: 'Custom photo magnets in Costa Rica',
+    tituloMontessori: 'Montessori furniture in Costa Rica',
+    tituloInvitaciones: 'Custom digital invitations in Costa Rica',
+    descripcionFotoImanes: 'Turn your photos into custom magnets for family keepsakes, gifts, and events. Ask us about design and shipping options via WhatsApp.',
+    descripcionMontessori: 'Explore handcrafted wooden Montessori furniture for learning and independence, including a learning tower, Pikler triangle, and table-and-chair set.',
+    descripcionInvitaciones: 'Celebrate with custom wedding, quinceañera, baby shower, and birthday invitation websites, with custom designs, maps, and WhatsApp RSVP options.',
     buscarPlaceholder: 'Search product...',
     todasCategorias: 'All categories',
     agregarCarrito: 'Add to cart',
@@ -127,6 +139,12 @@ btnTema.addEventListener('click', () => {
    2. CONFIGURACIÓN Y CARGA DE ARCHIVOS JSON
    ========================================= */
 const archivosCategorias = ['fotoImanes', 'estimulacion-temprana', 'invitaciones'];
+const paginasCategoria = {
+  fotoImanes: 'foto-imanes.html',
+  'estimulacion-temprana': 'muebles-montessori.html',
+  invitaciones: 'invitaciones.html'
+};
+const categoriaPaginaActual = document.body.dataset.categoriaPagina || '';
 let productos = [];
 
 const gridProductos = document.getElementById('grid-productos');
@@ -136,10 +154,13 @@ const filtroCategoria = document.getElementById('filtro-categoria');
 const formatoMoneda = (valor) => `₡${valor.toLocaleString('es-CR')}`;
 
 async function cargarCatalogoDesdeJSON() {
-  gridProductos.innerHTML = `<p>${traducciones[idiomaActual].cargando}</p>`;
+  if (gridProductos.children.length === 0) {
+    gridProductos.innerHTML = `<p>${traducciones[idiomaActual].cargando}</p>`;
+  }
 
   try {
-    const promesas = archivosCategorias.map(async (categoria) => {
+    const categoriasACargar = categoriaPaginaActual ? [categoriaPaginaActual] : archivosCategorias;
+    const promesas = categoriasACargar.map(async (categoria) => {
       const respuesta = await fetch(`data/${categoria}.json`);
       if (!respuesta.ok) throw new Error(`No se pudo cargar data/${categoria}.json`);
 
@@ -155,8 +176,10 @@ async function cargarCatalogoDesdeJSON() {
     productos = resultados.flat();
 
     llenarSelectCategorias();
-    renderizarProductos(productos);
-    actualizarIndicadorFiltros();
+    if (categoriaPaginaActual) {
+      filtroCategoria.value = categoriaPaginaActual;
+    }
+    filtrarCatalogo();
 
     if (window.location.hash.startsWith('#producto-')) {
       const idInicial = Number(window.location.hash.replace('#producto-', ''));
@@ -369,6 +392,11 @@ function actualizarIndicadorFiltros() {
 }
 
 btnLimpiarFiltros.addEventListener('click', () => {
+  if (categoriaPaginaActual) {
+    window.location.href = 'index.html';
+    return;
+  }
+
   buscador.value = '';
   filtroCategoria.value = 'todos';
   filtrarCatalogo();
@@ -376,7 +404,7 @@ btnLimpiarFiltros.addEventListener('click', () => {
 
 function filtrarCatalogo() {
   const texto = buscador.value.toLowerCase().trim();
-  const categoria = filtroCategoria.value;
+  const categoria = categoriaPaginaActual || filtroCategoria.value;
 
   actualizarIndicadorFiltros();
 
@@ -391,7 +419,22 @@ function filtrarCatalogo() {
 }
 
 buscador.addEventListener('input', filtrarCatalogo);
-filtroCategoria.addEventListener('change', filtrarCatalogo);
+filtroCategoria.addEventListener('change', () => {
+  const categoriaSeleccionada = filtroCategoria.value;
+  const pagina = categoriaSeleccionada === 'todos'
+    ? 'index.html'
+    : paginasCategoria[categoriaSeleccionada];
+
+  if (!pagina) return;
+
+  const paginaActual = window.location.pathname.split('/').pop() || 'index.html';
+  if (paginaActual === pagina) {
+    filtrarCatalogo();
+    return;
+  }
+
+  window.location.href = pagina;
+});
 
 /* =========================================
    4. LÓGICA DEL CARRITO DE COMPRAS
@@ -441,6 +484,8 @@ gridProductos.addEventListener('click', (e) => {
 
 function agregarAlCarrito(id) {
   const producto = productos.find((p) => p.id === id);
+  if (!producto) return;
+
   const existente = carrito.find((item) => item.id === id && !(item.nota));
 
   if (existente) {

@@ -238,6 +238,12 @@ main {
   margin-bottom: 2rem;
 }
 
+.catalogo-descripcion {
+  flex: 1 1 100%;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
 .filtros {
   display: flex;
   gap: 0.75rem;

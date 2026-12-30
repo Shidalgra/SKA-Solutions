@@ -5,16 +5,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="to2BZwRFDIEtkFRkl_5m50KH7F8nSIpHTSEI3jajle8" />
-  <title>Foto imanes, muebles Montessori e invitaciones | SKA Solution</title>
+  <title>Foto Imanes Personalizados, Muebles Montessori e Invitaciones en Costa Rica | SKA Solution</title>
   <meta name="description"
-    content="Foto imanes personalizados, muebles Montessori e invitaciones web para bodas y 15 años en Costa Rica. Pida por WhatsApp." />
+    content="Foto imanes personalizados, muebles Montessori e invitaciones web para bodas y 15 años en Costa Rica. Productos hechos para celebrar y aprender. Pida por WhatsApp." />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="canonical" href="https://ska-solutions.netlify.app/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="SKA Solution | Foto imanes, Montessori e invitaciones" />
-  <meta property="og:description" content="Vea el catálogo y pida por WhatsApp. Costa Rica." />
+  <meta property="og:title" content="Foto Imanes, Muebles Montessori e Invitaciones | SKA Solution" />
+  <meta property="og:description"
+    content="Foto imanes personalizados, muebles Montessori e invitaciones web en Costa Rica. Vea el catálogo y pida por WhatsApp." />
   <meta property="og:url" content="https://ska-solutions.netlify.app/" />
-  <meta property="og:image" content="https://ska-solutions.netlify.app/img/portada.jpg" />
+  <meta property="og:image" content="https://ska-solutions.netlify.app/assets/img/portada.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "SKA Solution",
+      "url": "https://ska-solutions.netlify.app/",
+      "logo": "https://ska-solutions.netlify.app/assets/img/portada.jpg",
+      "telephone": "+50686499187",
+      "areaServed": {
+        "@type": "Place",
+        "name": "Grecia, Alajuela, Costa Rica"
+      }
+    }
+  </script>
 </head>
 
 <body id="inicio">
@@ -41,7 +57,7 @@
     </div>
 
     <nav class="navbar">
-      <a href="#inicio" class="logo">SKA Solution</a>
+      <a href="index.html#inicio" class="logo">SKA Solution</a>
 
       <!-- Controles derechos: Carrito + Hamburguesa -->
       <div class="nav-acciones">
@@ -58,7 +74,7 @@
 
       <!-- Lista de enlaces -->
       <ul class="nav-links" id="nav-links">
-        <li><a href="#inicio" data-i18n="navInicio">Inicio</a></li>
+        <li><a href="index.html#inicio" data-i18n="navInicio">Inicio</a></li>
         <li><a href="#catalogo" data-i18n="navCatalogo">Catálogo</a></li>
         <li><a href="#about" data-i18n="navNosotros">Nosotros</a></li>
       </ul>
@@ -78,8 +94,108 @@
         </div>
       </section>
 
-      <!-- Cuadrícula donde JS renderiza los productos -->
-      <section class="grid-productos" id="grid-productos"></section>
+      <!-- Catálogo inicial en HTML; app.js lo reemplaza con los datos actuales -->
+      <section class="grid-productos" id="grid-productos">
+        <article class="card-producto">
+          <div class="card-media ver-detalle" data-id="101">
+            <img src="assets/img/FotoImanes.jpg" alt="Foto imán individual personalizado" loading="lazy" />
+          </div>
+          <div class="card-info">
+            <span class="card-categoria">Foto Imanes</span>
+            <h3 class="link-titulo ver-detalle" data-id="101">🧲 Foto Imán Individual Personalizado</h3>
+            <p class="card-precio">₡1,500</p>
+            <button class="btn-agregar" data-id="101">Agregar al carrito</button>
+          </div>
+        </article>
+        <article class="card-producto">
+          <div class="card-media ver-detalle" data-id="102">
+            <img src="assets/img/10-12-Imanes.jpeg" alt="Paquete familiar de 10 foto imanes personalizados" loading="lazy" />
+          </div>
+          <div class="card-info">
+            <span class="card-categoria">Foto Imanes</span>
+            <h3 class="link-titulo ver-detalle" data-id="102">📸 Paquete Familiar: 10 Foto Imanes Personalizados</h3>
+            <p class="card-precio">₡13,000</p>
+            <button class="btn-agregar" data-id="102">Agregar al carrito</button>
+          </div>
+        </article>
+        <article class="card-producto">
+          <div class="card-media ver-detalle" data-id="103">
+            <img src="assets/img/18-20-Imanes.jpeg" alt="Paquete para eventos con 20 foto imanes personalizados" loading="lazy" />
+          </div>
+          <div class="card-info">
+            <span class="card-categoria">Foto Imanes</span>
+            <h3 class="link-titulo ver-detalle" data-id="103">🎉 Paquete Recuerdos para Eventos (20 Foto Imanes)</h3>
+            <p class="card-precio">₡23,000</p>
+            <button class="btn-agregar" data-id="103">Agregar al carrito</button>
+          </div>
+        </article>
+        <article class="card-producto">
+          <div class="card-media ver-detalle" data-id="201">
+            <img src="assets/img/TorreMontessori.jpg" alt="Torre de aprendizaje Montessori multifuncional" loading="lazy" />
+          </div>
+          <div class="card-info">
+            <span class="card-categoria">Estimulación Temprana</span>
+            <h3 class="link-titulo ver-detalle" data-id="201">🤎 Torre de Aprendizaje Montessori Multifuncional</h3>
+            <p class="card-precio">₡32,000</p>
+            <button class="btn-agregar" data-id="201">Agregar al carrito</button>
+          </div>
+        </article>
+        <article class="card-producto">
+          <div class="card-media ver-detalle" data-id="202">
+            <img src="assets/img/trianguloPikler.jpg" alt="Triángulo de Pikler plegable, escalador Montessori" loading="lazy" />
+          </div>
+          <div class="card-info">
+            <span class="card-categoria">Estimulación Temprana</span>
+            <h3 class="link-titulo ver-detalle" data-id="202">🌈 Triángulo de Pikler Plegable (Escalador Montessori)</h3>
+            <p class="card-precio">₡45,000</p>
+            <button class="btn-agregar" data-id="202">Agregar al carrito</button>
+          </div>
+        </article>
+        <article class="card-producto">
+          <div class="card-media ver-detalle" data-id="203">
+            <img src="assets/img/MesaCuboMontesori.jpg" alt="Mesa y silla cubo Montessori, set evolutivo" loading="lazy" />
+          </div>
+          <div class="card-info">
+            <span class="card-categoria">Estimulación Temprana</span>
+            <h3 class="link-titulo ver-detalle" data-id="203">🪑 Mesa y Silla Cubo Montessori (Set Evolutivo)</h3>
+            <p class="card-precio">₡28,000</p>
+            <button class="btn-agregar" data-id="203">Agregar al carrito</button>
+          </div>
+        </article>
+        <article class="card-producto">
+          <div class="card-media ver-detalle" data-id="301">
+            <img src="assets/img/invitacionesBodas.jpg" alt="Invitación web personalizada para boda" loading="lazy" />
+          </div>
+          <div class="card-info">
+            <span class="card-categoria">Invitaciones</span>
+            <h3 class="link-titulo ver-detalle" data-id="301">💍 Sitios web de bodas elegantes (Código a medida)</h3>
+            <p class="card-precio">₡45,000</p>
+            <button class="btn-agregar" data-id="301">Agregar al carrito</button>
+          </div>
+        </article>
+        <article class="card-producto">
+          <div class="card-media ver-detalle" data-id="302">
+            <img src="assets/img/invitaiciones15Anos.jpg" alt="Invitaciones web para 15 años, baby showers y cumpleaños" loading="lazy" />
+          </div>
+          <div class="card-info">
+            <span class="card-categoria">Invitaciones</span>
+            <h3 class="link-titulo ver-detalle" data-id="302">🎉 Invitaciones web para 15 años, Baby Showers y Cumpleaños</h3>
+            <p class="card-precio">₡40,000</p>
+            <button class="btn-agregar" data-id="302">Agregar al carrito</button>
+          </div>
+        </article>
+        <article class="card-producto">
+          <div class="card-media ver-detalle" data-id="303">
+            <img src="assets/img/InvitacionesPersonalizadas.jpg" alt="Experiencias web animadas y temáticas personalizadas" loading="lazy" />
+          </div>
+          <div class="card-info">
+            <span class="card-categoria">Invitaciones</span>
+            <h3 class="link-titulo ver-detalle" data-id="303">🚀 Experiencias web animadas y temáticas a medida</h3>
+            <p class="card-precio">₡125,000</p>
+            <button class="btn-agregar" data-id="303">Agregar al carrito</button>
+          </div>
+        </article>
+      </section>
 
       <!-- Vista de detalle del producto (oculta por defecto) -->
       <section id="vista-detalle" class="vista-detalle oculto">
@@ -126,9 +242,9 @@
       <nav aria-label="Productos">
         <h3>Qué hacemos</h3>
         <ul>
-          <li><a href="#catalogo">Foto imanes personalizados</a></li>
-          <li><a href="#catalogo">Muebles Montessori</a></li>
-          <li><a href="#catalogo">Invitaciones web</a></li>
+          <li><a href="foto-imanes.html">Foto imanes personalizados</a></li>
+          <li><a href="muebles-montessori.html">Muebles Montessori</a></li>
+          <li><a href="invitaciones.html">Invitaciones web</a></li>
         </ul>
       </nav>
 
